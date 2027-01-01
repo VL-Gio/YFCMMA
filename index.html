@@ -371,18 +371,40 @@
     letter-spacing: 0.06em;
     padding: 12px 20px;
     text-transform: uppercase;
+    border-top: 3px solid #141414;
+    border-bottom: 3px solid #141414;
   }
 
   .red-band {
     background: var(--yfc-red);
     color: #ffffff;
-    padding: 28px 20px 36px;
+    padding: 36px 20px 44px;
+  }
+
+  .red-band.upcoming-band {
+    background: #b93126;
+    border-top: 3px solid rgba(0, 0, 0, 0.25);
+  }
+
+  .event-block {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    padding-bottom: 36px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .event-block:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
   }
 
   .event-row {
     max-width: 760px;
-    margin: 0 auto;
-    padding: 22px 0;
+    margin: 0 auto 14px;
+    padding: 18px;
+    background: rgba(0, 0, 0, 0.16);
+    border-radius: 8px;
     display: grid;
     grid-template-columns: 210px 1fr;
     gap: 22px;
@@ -419,28 +441,19 @@
     line-height: 1.45;
   }
 
-  /* NEW UFC RESULT DROPDOWN COMPONENT (YFC 1 - PALUMBO VS COOTS) */
+  /* UFC RESULT DROPDOWN COMPONENT */
   .ufc-result-dropdown {
     max-width: 760px;
-    margin: 14px auto 26px auto;
+    margin: 0 auto;
     background: #ffffff;
     border: 1px solid #e2e2e2;
+    border-radius: 6px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     position: relative;
-    overflow: visible;
+    overflow: hidden;
     font-family: Arial, sans-serif;
     color: #191919;
     text-align: left;
-  }
-
-  .ufc-result-dropdown:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -24px;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.45);
   }
 
   .ufc-result-dropdown .ur-toggle-btn {
@@ -692,29 +705,6 @@
     margin-bottom: 16px;
   }
 
-  .ufc-result-dropdown .ur-round-pills {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-
-  .ufc-result-dropdown .ur-pill {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    padding: 5px 10px;
-    text-transform: uppercase;
-    color: #9b9b9b;
-    background: transparent;
-    border: none;
-  }
-
-  .ufc-result-dropdown .ur-pill.active {
-    background: #191919;
-    color: #ffffff;
-  }
-
   .ufc-result-dropdown .ur-stat-row {
     margin-bottom: 13px;
   }
@@ -761,20 +751,7 @@
   }
 
   .ufc-result-dropdown .ur-bar-track {
-    height: 4px;
-    background: #e4e4e4;
-    display: flex;
-    width: 100%;
-  }
-
-  .ufc-result-dropdown .ur-bar-red {
-    background: #d20a0a;
-    height: 100%;
-  }
-
-  .ufc-result-dropdown .ur-bar-blue {
-    background: #0055a5;
-    height: 100%;
+    display: none;
   }
 
   .ufc-result-dropdown .ur-footer {
@@ -825,7 +802,11 @@
   /* FIGHT CARD DROPDOWN WIDGET (EMBEDDED ON EVENTS PAGE) */
   .fight-card-container {
     max-width: 680px;
-    margin: 24px auto 10px;
+    margin: 0 auto 28px;
+  }
+
+  .fight-card-container:last-child {
+    margin-bottom: 0;
   }
 
   .card {
@@ -920,12 +901,6 @@
     font-size: 0.72em;
   }
 
-  .badge-nr {
-    background: #6b7280;
-    font-size: 0.54em;
-    letter-spacing: -0.03em;
-  }
-
   .badge-num1 {
     background: #6b7280;
     font-size: 0.72em;
@@ -1008,7 +983,7 @@
 
   .side-image {
     width: 100%;
-    height: 577px;
+    height: 600px;
     object-fit: cover;
     object-position: center;
     border-radius: 6px;
@@ -1352,8 +1327,9 @@
     }
 
     .side-image {
-      width: 60px;
-      height: 250px;
+      width: 100%;
+      height: auto;
+      max-height: 250px;
     }
 
     .stat-row {
@@ -1424,7 +1400,7 @@
         <h2 class="script-heading">Upcoming Fights</h2>
 
         <div class="event-split">
-          <img class="home-event-img" src="https://i.ibb.co/NgHF8rmL/YFC-4-Alex-vs-Dom-TOFT.png" alt="YFC 4">
+          <img class="home-event-img" src="https://i.ibb.co/ccz5q5jJ/YFC-4-Alex-vs-Dom-TOFT-2.png" alt="YFC 4">
           <div class="event-details">
             <h3>YFC 4</h3>
             <p><strong>Main Event:</strong> Dominic Palumbo(C) vs. Alex Enderton(1)</p>
@@ -1480,6 +1456,8 @@
               </iframe>
             </div>
           </div>
+        </div>
+      </div>
     </section>
 
     <!-- =========================================================
@@ -1493,7 +1471,6 @@
       <div class="container">
         <div class="embed-wrapper">
           <h3>Vote for Odds</h3>
-          <!-- REPLACE src BELOW WITH YOUR GOOGLE SITE OR FORM EMBED URL -->
           <iframe
             class="embed-frame"
             src="https://docs.google.com/forms/d/e/1FAIpQLSfUr1qxFH1plGvFlhKFuzKeENcVKnQWaan6aFDbVQmSe1ew3A/viewform?usp=header"
@@ -1513,840 +1490,779 @@
 
       <div class="band-title">PAST</div>
       <div class="red-band">
-        <div class="event-row">
-          <div class="event-thumb">
-            <img class="event-thumb-img" src="https://i.ibb.co/yFsfzKcN/image.png" alt="YFC 1 - Palumbo vs Coots">
-          </div>
-          <div class="event-info">
-            <h3>YFC 1 - PALUMBO VS COOTS</h3>
-            <p>The first official card of the YFC.</p>
-            <p>Staff included Brian, and Giovanni Chiavaroli.</p>
-            <p>Main Card presented by the YFC, Dominic VS Reese mixed weight bout(MMA).</p>
-          </div>
-        </div>
-
-        <!-- NEW DROPDOWN UNDER YFC 1 ODDS, BEFORE NEXT ROW -->
-        <div class="ufc-result-dropdown">
-          <button type="button" class="ur-toggle-btn" onclick="toggleResultCard(this)" aria-label="Toggle bout dropdown">
-            <span class="ur-toggle-icon">&#x2922;</span>
-          </button>
-
-          <!-- 1. BEFORE DROPDOWN -->
-          <div class="ur-collapsed" onclick="toggleResultCard(this)">
-            <div class="ur-collapsed-main">
-              <div class="ur-thumb-box">
-                <span class="ur-win-badge">WIN</span>
-                <img src="https://i.ibb.co/84Y34dT9/donred.png" alt="Dominic Palumbo">
-              </div>
-
-              <div class="ur-collapsed-center">
-                <div class="ur-bout-title">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
-                <div class="ur-bonus-bar"><!-- PERFORMANCE OF THE NIGHT --></div>
-
-                <div class="ur-matchup-row">
-                  <div class="ur-fighter-name left">Dominic palumbo</div>
-                  <div class="ur-vs">VS</div>
-                  <div class="ur-fighter-name right">Reese Coots</div>
-                </div>
-
-                <div class="ur-result-strip">
-                  <div>
-                    <div class="ur-col-label">ROUND</div>
-                    <div class="ur-col-val">5</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">TIME</div>
-                    <div class="ur-col-val">2:40</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">METHOD</div>
-                    <div class="ur-col-val">Submission(Armbar)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="ur-thumb-box">
-                <span class="ur-win-badge is-visible">WIN</span>
-                <img src="https://i.ibb.co/v6rq1xr2/aidenred-1.png" alt="Reese Coots">
-              </div>
+        <!-- YFC 1 BLOCK -->
+        <div class="event-block">
+          <div class="event-row">
+            <div class="event-thumb">
+              <img class="event-thumb-img" src="https://i.ibb.co/yFsfzKcN/image.png" alt="YFC 1 - Palumbo vs Coots">
+            </div>
+            <div class="event-info">
+              <h3>YFC 1 - PALUMBO VS COOTS</h3>
+              <p>The first official card of the YFC.</p>
+              <p>Staff included Brian, and Giovanni Chiavaroli.</p>
+              <p>Main Card presented by the YFC, Dominic VS Reese mixed weight bout(MMA).</p>
             </div>
           </div>
 
-          <!-- 2. AFTER DROPDOWN -->
-          <div class="ur-expanded">
-            <div class="ur-expanded-header" onclick="toggleResultCard(this)">
-              <div class="ur-fighter-name left">Dominic palumbo</div>
-              <div class="ur-bout-title" style="margin: 0 18px;">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
-              <div class="ur-fighter-name right">Reese Coots</div>
-            </div>
+          <div class="ufc-result-dropdown">
+            <button type="button" class="ur-toggle-btn" onclick="toggleResultCard(this, event)" aria-label="Toggle bout dropdown">
+              <span class="ur-toggle-icon">&#x2922;</span>
+            </button>
 
-            <div class="ur-expanded-body">
-              <div class="ur-full-box">
-                <span class="ur-win-badge">WIN</span>
-                <img src="https://i.ibb.co/mVfsjNxs/donred2.png" alt="brian Dehima">
-              </div>
-
-              <div class="ur-expanded-center">
-                <div class="ur-tabs">
-                  <span class="active">FIGHT OVERVIEW</span>
+            <div class="ur-collapsed" onclick="toggleResultCard(this, event)">
+              <div class="ur-collapsed-main">
+                <div class="ur-thumb-box">
+                  <span class="ur-win-badge">WIN</span>
+                  <img src="https://i.ibb.co/84Y34dT9/donred.png" alt="Dominic Palumbo">
                 </div>
 
-                <!-- Round, Time & Method Fighter Won At -->
-                <div class="ur-win-box">
-                  <div>
-                    <div class="ur-col-label">ROUND</div>
-                    <div class="ur-col-val">5</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">TIME</div>
-                    <div class="ur-col-val">2:40</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">METHOD</div>
-                    <div class="ur-col-val">Submission(Armbar)</div>
-                  </div>
-                </div>
+                <div class="ur-collapsed-center">
+                  <div class="ur-bout-title">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
+                  <div class="ur-bonus-bar"></div>
 
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">5'7"<small></small></div>
-                    <div class="ur-stat-title">HEIGHT</div>
-                    <div class="ur-val-red">5'8"<small>Adv</small></div>
+                  <div class="ur-matchup-row">
+                    <div class="ur-fighter-name left">Dominic palumbo</div>
+                    <div class="ur-vs">VS</div>
+                    <div class="ur-fighter-name right">Reese Coots</div>
                   </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-black" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
 
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">15 <small></small></div>
-                    <div class="ur-stat-title">AGE</div>
-                    <div class="ur-val-red">15 <small></small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-blue" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">110</div>
-                    <div class="ur-stat-title">WEIGHT</div>
-                    <div class="ur-val-red">190 <small>Adv</small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">68</div>
-                    <div class="ur-stat-title">REACH</div>
-                    <div class="ur-val-red">71.5 <small>Adv</small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">MMA</div>
-                    <div class="ur-stat-title">STYLE</div>
-                    <div class="ur-val-red">Grappler</div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-blue" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">
-                      <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
-                      <span>United States</span>
+                  <div class="ur-result-strip">
+                    <div>
+                      <div class="ur-col-label">ROUND</div>
+                      <div class="ur-col-val">5</div>
                     </div>
-                    <div class="ur-stat-title">COUNTRY</div>
-                    <div class="ur-val-red">
-                      <span>United States</span>
-                      <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                    <div>
+                      <div class="ur-col-label">TIME</div>
+                      <div class="ur-col-val">2:40</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">METHOD</div>
+                      <div class="ur-col-val">Submission(Armbar)</div>
                     </div>
                   </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
+                </div>
+
+                <div class="ur-thumb-box">
+                  <span class="ur-win-badge is-visible">WIN</span>
+                  <img src="https://i.ibb.co/v6rq1xr2/aidenred-1.png" alt="Reese Coots">
                 </div>
               </div>
+            </div>
 
-              <div class="ur-full-box">
-                <span class="ur-win-badge is-visible">WIN</span>
-                <img src="https://i.ibb.co/mCsrK5jm/reesefullw2.png" alt="Reese Coots">
+            <div class="ur-expanded">
+              <div class="ur-expanded-header" onclick="toggleResultCard(this, event)">
+                <div class="ur-fighter-name left">Dominic palumbo</div>
+                <div class="ur-bout-title" style="margin: 0 18px;">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
+                <div class="ur-fighter-name right">Reese Coots</div>
+              </div>
+
+              <div class="ur-expanded-body">
+                <div class="ur-full-box">
+                  <span class="ur-win-badge">WIN</span>
+                  <img src="https://i.ibb.co/mVfsjNxs/donred2.png" alt="Dominic Palumbo">
+                </div>
+
+                <div class="ur-expanded-center">
+                  <div class="ur-tabs">
+                    <span class="active">FIGHT OVERVIEW</span>
+                  </div>
+
+                  <div class="ur-win-box">
+                    <div>
+                      <div class="ur-col-label">ROUND</div>
+                      <div class="ur-col-val">5</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">TIME</div>
+                      <div class="ur-col-val">2:40</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">METHOD</div>
+                      <div class="ur-col-val">Submission(Armbar)</div>
+                    </div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">5'7"<small></small></div>
+                      <div class="ur-stat-title">HEIGHT</div>
+                      <div class="ur-val-red">5'8"<small>Adv</small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">15 <small></small></div>
+                      <div class="ur-stat-title">AGE</div>
+                      <div class="ur-val-red">15 <small></small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">110</div>
+                      <div class="ur-stat-title">WEIGHT</div>
+                      <div class="ur-val-red">190 <small>Adv</small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">70.5</div>
+                      <div class="ur-stat-title">REACH</div>
+                      <div class="ur-val-red">71.5 <small>Adv</small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">MMA</div>
+                      <div class="ur-stat-title">STYLE</div>
+                      <div class="ur-val-red">Grappler</div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">
+                        <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                        <span>United States</span>
+                      </div>
+                      <div class="ur-stat-title">COUNTRY</div>
+                      <div class="ur-val-red">
+                        <span>United States</span>
+                        <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                      </div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+                </div>
+
+                <div class="ur-full-box">
+                  <span class="ur-win-badge is-visible">WIN</span>
+                  <img src="https://i.ibb.co/mCsrK5jm/reesefullw2.png" alt="Reese Coots">
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- SHARED BOTTOM BAR -->
-          <div class="ur-footer" onclick="toggleResultCard(this)">
-            <div class="ur-country">
-              <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
-              <span>United States</span>
-            </div>
-            <div class="ur-odds-group">
-              <div class="ur-odds-val">-350 <small>FAV</small></div>
-              <div class="ur-odds-tag">ODDS</div>
-              <div class="ur-odds-val">+120 <small>DOG</small></div>
-            </div>
-            <div class="ur-country right">
-              <span>United States</span>
-              <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+            <div class="ur-footer" onclick="toggleResultCard(this, event)">
+              <div class="ur-country">
+                <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                <span>United States</span>
+              </div>
+              <div class="ur-odds-group">
+                <div class="ur-odds-val">-350 <small>FAV</small></div>
+                <div class="ur-odds-tag">ODDS</div>
+                <div class="ur-odds-val">+120 <small>DOG</small></div>
+              </div>
+              <div class="ur-country right">
+                <span>United States</span>
+                <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="event-row">
-          <div class="event-thumb">
-            <img class="event-thumb-img" src="https://i.ibb.co/9mxQbzkH/image.png" alt="YFC 2 - Palumbo vs Coots">
-          </div>
-          <div class="event-info">
-            <h3>YFC 2 - PALUMBO VS COOTS</h3>
-            <p>Staff included Brian, and Giovanni Chiavaroli.</p>
-            <p>Main Card presented by the YFC, Dominic VS Reese mixed weight bout(MMA). Rematch for <strong>Undisputed YFC Mixed weight Belt.</strong></p>
-            <p>Results: <strong>Dominic Palumbo</strong> via unanimous decision(50-45, 50-45, 49-46)</p>
-          </div>
-        </div>
-
-        <!-- YFC 2 DROPDOWN (WIN BADGE ON LEFT FOR DOMINIC PALUMBO) -->
-        <div class="ufc-result-dropdown">
-          <button type="button" class="ur-toggle-btn" onclick="toggleResultCard(this)" aria-label="Toggle bout dropdown">
-            <span class="ur-toggle-icon">&#x2922;</span>
-          </button>
-
-          <!-- 1. BEFORE DROPDOWN -->
-          <div class="ur-collapsed" onclick="toggleResultCard(this)">
-            <div class="ur-collapsed-main">
-              <div class="ur-thumb-box">
-                <span class="ur-win-badge is-visible">WIN</span>
-                <img src="https://i.ibb.co/84Y34dT9/donred.png" alt="Dominic Palumbo">
-              </div>
-
-              <div class="ur-collapsed-center">
-                <div class="ur-bout-title">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
-                <div class="ur-bonus-bar"><!-- PERFORMANCE OF THE NIGHT --></div>
-
-                <div class="ur-matchup-row">
-                  <div class="ur-fighter-name left">Dominic palumbo</div>
-                  <div class="ur-vs">VS</div>
-                  <div class="ur-fighter-name right">Reese Coots</div>
-                </div>
-
-                <div class="ur-result-strip">
-                  <div>
-                    <div class="ur-col-label">ROUND</div>
-                    <div class="ur-col-val">5</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">TIME</div>
-                    <div class="ur-col-val">5:00</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">METHOD</div>
-                    <div class="ur-col-val">Dec(Unanimous)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="ur-thumb-box">
-                <span class="ur-win-badge">WIN</span>
-                <img src="https://i.ibb.co/v6rq1xr2/aidenred-1.png" alt="Reese Coots">
-              </div>
+        <!-- YFC 2 BLOCK -->
+        <div class="event-block">
+          <div class="event-row">
+            <div class="event-thumb">
+              <img class="event-thumb-img" src="https://i.ibb.co/9mxQbzkH/image.png" alt="YFC 2 - Palumbo vs Coots">
+            </div>
+            <div class="event-info">
+              <h3>YFC 2 - PALUMBO VS COOTS</h3>
+              <p>Staff included Brian, and Giovanni Chiavaroli.</p>
+              <p>Main Card presented by the YFC, Dominic VS Reese mixed weight bout(MMA). Rematch for <strong>Undisputed YFC Mixed weight Belt.</strong></p>
+              <p>Results: <strong>Dominic Palumbo</strong> via unanimous decision(50-45, 50-45, 49-46)</p>
             </div>
           </div>
 
-          <!-- 2. AFTER DROPDOWN -->
-          <div class="ur-expanded">
-            <div class="ur-expanded-header" onclick="toggleResultCard(this)">
-              <div class="ur-fighter-name left">Dominic Palumbo</div>
-              <div class="ur-bout-title" style="margin: 0 18px;">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
-              <div class="ur-fighter-name right">Reese Coots</div>
-            </div>
+          <div class="ufc-result-dropdown">
+            <button type="button" class="ur-toggle-btn" onclick="toggleResultCard(this, event)" aria-label="Toggle bout dropdown">
+              <span class="ur-toggle-icon">&#x2922;</span>
+            </button>
 
-            <div class="ur-expanded-body">
-              <div class="ur-full-box">
-                <span class="ur-win-badge is-visible">WIN</span>
-                <img src="https://i.ibb.co/mVfsjNxs/donred2.png" alt="brian Dehima">
-              </div>
-
-              <div class="ur-expanded-center">
-                <div class="ur-tabs">
-                  <span class="active">FIGHT OVERVIEW</span>
+            <div class="ur-collapsed" onclick="toggleResultCard(this, event)">
+              <div class="ur-collapsed-main">
+                <div class="ur-thumb-box">
+                  <span class="ur-win-badge is-visible">WIN</span>
+                  <img src="https://i.ibb.co/84Y34dT9/donred.png" alt="Dominic Palumbo">
                 </div>
 
-                <!-- Round, Time & Method Fighter Won At -->
-                <div class="ur-win-box">
-                  <div>
-                    <div class="ur-col-label">ROUND</div>
-                    <div class="ur-col-val">5</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">TIME</div>
-                    <div class="ur-col-val">5:00</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">METHOD</div>
-                    <div class="ur-col-val">Dec(Unanimous)</div>
-                  </div>
-                </div>
+                <div class="ur-collapsed-center">
+                  <div class="ur-bout-title">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
+                  <div class="ur-bonus-bar"></div>
 
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">5'7"<small></small></div>
-                    <div class="ur-stat-title">HEIGHT</div>
-                    <div class="ur-val-red">5'8"<small>Adv</small></div>
+                  <div class="ur-matchup-row">
+                    <div class="ur-fighter-name left">Dominic palumbo</div>
+                    <div class="ur-vs">VS</div>
+                    <div class="ur-fighter-name right">Reese Coots</div>
                   </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-black" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
 
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">16 <small></small></div>
-                    <div class="ur-stat-title">AGE</div>
-                    <div class="ur-val-red">17 <small></small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-blue" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">120</div>
-                    <div class="ur-stat-title">WEIGHT</div>
-                    <div class="ur-val-red">240 <small>Adv</small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">68</div>
-                    <div class="ur-stat-title">REACH</div>
-                    <div class="ur-val-red">71.5 <small>Adv</small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">MMA</div>
-                    <div class="ur-stat-title">STYLE</div>
-                    <div class="ur-val-red">Grappler</div>
-                  </div>
-                  
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-blue" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">
-                      <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
-                      <span>United States</span>
+                  <div class="ur-result-strip">
+                    <div>
+                      <div class="ur-col-label">ROUND</div>
+                      <div class="ur-col-val">5</div>
                     </div>
-                    <div class="ur-stat-title">COUNTRY</div>
-                    <div class="ur-val-red">
-                      <span>United States</span>
-                      <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                    <div>
+                      <div class="ur-col-label">TIME</div>
+                      <div class="ur-col-val">5:00</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">METHOD</div>
+                      <div class="ur-col-val">Dec(Unanimous)</div>
                     </div>
                   </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
+                </div>
+
+                <div class="ur-thumb-box">
+                  <span class="ur-win-badge">WIN</span>
+                  <img src="https://i.ibb.co/v6rq1xr2/aidenred-1.png" alt="Reese Coots">
                 </div>
               </div>
+            </div>
 
-              <div class="ur-full-box">
-                <span class="ur-win-badge">WIN</span>
-                <img src="https://i.ibb.co/mCsrK5jm/reesefullw2.png" alt="Reese Coots">
+            <div class="ur-expanded">
+              <div class="ur-expanded-header" onclick="toggleResultCard(this, event)">
+                <div class="ur-fighter-name left">Dominic Palumbo</div>
+                <div class="ur-bout-title" style="margin: 0 18px;">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
+                <div class="ur-fighter-name right">Reese Coots</div>
+              </div>
+
+              <div class="ur-expanded-body">
+                <div class="ur-full-box">
+                  <span class="ur-win-badge is-visible">WIN</span>
+                  <img src="https://i.ibb.co/mVfsjNxs/donred2.png" alt="Dominic Palumbo">
+                </div>
+
+                <div class="ur-expanded-center">
+                  <div class="ur-tabs">
+                    <span class="active">FIGHT OVERVIEW</span>
+                  </div>
+
+                  <div class="ur-win-box">
+                    <div>
+                      <div class="ur-col-label">ROUND</div>
+                      <div class="ur-col-val">5</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">TIME</div>
+                      <div class="ur-col-val">5:00</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">METHOD</div>
+                      <div class="ur-col-val">Dec(Unanimous)</div>
+                    </div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">5'7"<small></small></div>
+                      <div class="ur-stat-title">HEIGHT</div>
+                      <div class="ur-val-red">5'8"<small>Adv</small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">16 <small></small></div>
+                      <div class="ur-stat-title">AGE</div>
+                      <div class="ur-val-red">17 <small></small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">115</div>
+                      <div class="ur-stat-title">WEIGHT</div>
+                      <div class="ur-val-red">240 <small>Adv</small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">70.5</div>
+                      <div class="ur-stat-title">REACH</div>
+                      <div class="ur-val-red">71.5 <small>Adv</small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">MMA</div>
+                      <div class="ur-stat-title">STYLE</div>
+                      <div class="ur-val-red">Grappler</div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">
+                        <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                        <span>United States</span>
+                      </div>
+                      <div class="ur-stat-title">COUNTRY</div>
+                      <div class="ur-val-red">
+                        <span>United States</span>
+                        <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                      </div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+                </div>
+
+                <div class="ur-full-box">
+                  <span class="ur-win-badge">WIN</span>
+                  <img src="https://i.ibb.co/mCsrK5jm/reesefullw2.png" alt="Reese Coots">
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- SHARED BOTTOM BAR -->
-          <div class="ur-footer" onclick="toggleResultCard(this)">
-            <div class="ur-country">
-              <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
-              <span>United States</span>
-            </div>
-            <div class="ur-odds-group">
-              <div class="ur-odds-val">+150 <small>DOG</small></div>
-              <div class="ur-odds-tag">ODDS</div>
-              <div class="ur-odds-val">-175 <small>FAV</small></div>
-            </div>
-            <div class="ur-country right">
-              <span>United States</span>
-              <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+            <div class="ur-footer" onclick="toggleResultCard(this, event)">
+              <div class="ur-country">
+                <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                <span>United States</span>
+              </div>
+              <div class="ur-odds-group">
+                <div class="ur-odds-val">+150 <small>DOG</small></div>
+                <div class="ur-odds-tag">ODDS</div>
+                <div class="ur-odds-val">-175 <small>FAV</small></div>
+              </div>
+              <div class="ur-country right">
+                <span>United States</span>
+                <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="event-row">
-          <div class="event-thumb">
-            <img class="event-thumb-img" src="https://i.ibb.co/23PrM8JD/image.png" alt="YFC 3 - Alex vs Coots">
-          </div>
-          <div class="event-info">
-            <h3>YFC 3 - ALEX VS COOTS</h3>
-            <p>Completed Bout <strong>November 3, 2026</strong>.</p>
-            <p>Main event- Palumbo(C) vs. Coots(1) II</p>
-            <p>Referee: Gio Chiavaroli</p>
-            <p>Judges: Dom Palumbo, Gio Chiavaroli, Brian Dehima</p>
-          </div>
-        </div>
-
-        <!-- YFC 3 DROPDOWN -->
-        <div class="ufc-result-dropdown">
-          <button type="button" class="ur-toggle-btn" onclick="toggleResultCard(this)" aria-label="Toggle bout dropdown">
-            <span class="ur-toggle-icon">&#x2922;</span>
-          </button>
-
-          <!-- 1. BEFORE DROPDOWN -->
-          <div class="ur-collapsed" onclick="toggleResultCard(this)">
-            <div class="ur-collapsed-main">
-              <div class="ur-thumb-box">
-                <span class="ur-win-badge">WIN</span>
-                <img src="https://i.ibb.co/C5dhV3dB/alexred.png" alt="Alex Enderton">
-              </div>
-
-              <div class="ur-collapsed-center">
-                <div class="ur-bout-title">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
-                <div class="ur-bonus-bar"><!-- PERFORMANCE OF THE NIGHT --></div>
-
-                <div class="ur-matchup-row">
-                  <div class="ur-fighter-name left">Alex Enderton</div>
-                  <div class="ur-vs">VS</div>
-                  <div class="ur-fighter-name right">Reese Coots</div>
-                </div>
-
-                <div class="ur-result-strip">
-                  <div>
-                    <div class="ur-col-label">ROUND</div>
-                    <div class="ur-col-val">1</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">TIME</div>
-                    <div class="ur-col-val">1:22</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">METHOD</div>
-                    <div class="ur-col-val">Submission(Reak-Naked Choke)</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="ur-thumb-box">
-                <span class="ur-win-badge is-visible">WIN</span>
-                <img src="https://i.ibb.co/v6rq1xr2/aidenred-1.png" alt="Reese Coots">
-              </div>
+        <!-- YFC 3 BLOCK -->
+        <div class="event-block">
+          <div class="event-row">
+            <div class="event-thumb">
+              <img class="event-thumb-img" src="https://i.ibb.co/23PrM8JD/image.png" alt="YFC 3 - Alex vs Coots">
+            </div>
+            <div class="event-info">
+              <h3>YFC 3 - ALEX VS COOTS</h3>
+              <p>Completed Bout <strong>November 3, 2026</strong>.</p>
+              <p>Main event- Palumbo(C) vs. Coots(1) II</p>
+              <p>Referee: Gio Chiavaroli</p>
+              <p>Judges: Dom Palumbo, Gio Chiavaroli, Brian Dehima</p>
             </div>
           </div>
 
-          <!-- 2. AFTER DROPDOWN -->
-          <div class="ur-expanded">
-            <div class="ur-expanded-header" onclick="toggleResultCard(this)">
-              <div class="ur-fighter-name left">Alex Enderton</div>
-              <div class="ur-bout-title" style="margin: 0 18px;">MIXED WEIGHT INTERIM CHAMPIONSHIP BOUT</div>
-              <div class="ur-fighter-name right">Reese Coots</div>
-            </div>
+          <div class="ufc-result-dropdown">
+            <button type="button" class="ur-toggle-btn" onclick="toggleResultCard(this, event)" aria-label="Toggle bout dropdown">
+              <span class="ur-toggle-icon">&#x2922;</span>
+            </button>
 
-            <div class="ur-expanded-body">
-              <div class="ur-full-box">
-                <span class="ur-win-badge">WIN</span>
-                <img src="https://i.ibb.co/6RzvMLzp/alexred2.png" alt="Alex Enderton">
-              </div>
-
-              <div class="ur-expanded-center">
-                <div class="ur-tabs">
-                  <span class="active">FIGHT OVERVIEW</span>
+            <div class="ur-collapsed" onclick="toggleResultCard(this, event)">
+              <div class="ur-collapsed-main">
+                <div class="ur-thumb-box">
+                  <span class="ur-win-badge">WIN</span>
+                  <img src="https://i.ibb.co/C5dhV3dB/alexred.png" alt="Alex Enderton">
                 </div>
 
-                <!-- Round, Time & Method Fighter Won At -->
-                <div class="ur-win-box">
-                  <div>
-                    <div class="ur-col-label">ROUND</div>
-                    <div class="ur-col-val">1</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">TIME</div>
-                    <div class="ur-col-val">1:22</div>
-                  </div>
-                  <div>
-                    <div class="ur-col-label">METHOD</div>
-                    <div class="ur-col-val">Submission(Rear-Naked Choke)</div>
-                  </div>
-                </div>
+                <div class="ur-collapsed-center">
+                  <div class="ur-bout-title">MIXED WEIGHT CHAMPIONSHIP BOUT</div>
+                  <div class="ur-bonus-bar"></div>
 
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">5'11"<small>Adv</small></div>
-                    <div class="ur-stat-title">HEIGHT</div>
-                    <div class="ur-val-red">5'8"</div>
+                  <div class="ur-matchup-row">
+                    <div class="ur-fighter-name left">Alex Enderton</div>
+                    <div class="ur-vs">VS</div>
+                    <div class="ur-fighter-name right">Reese Coots</div>
                   </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-black" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
 
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">17 <small></small></div>
-                    <div class="ur-stat-title">AGE</div>
-                    <div class="ur-val-red">17 <small></small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-blue" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">140</div>
-                    <div class="ur-stat-title">WEIGHT</div>
-                    <div class="ur-val-red">240 <small>Adv</small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">71</div>
-                    <div class="ur-stat-title">REACH</div>
-                    <div class="ur-val-red">71.5 <small>Adv</small></div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">Striker</div>
-                    <div class="ur-stat-title">STYLE</div>
-                    <div class="ur-val-red">MMA</div>
-                  </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-blue" style="width: 0%;"></div>
-                  </div>
-                </div>
-
-                <div class="ur-stat-row">
-                  <div class="ur-stat-labels">
-                    <div class="ur-val-black">
-                      <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
-                      <span>United States</span>
+                  <div class="ur-result-strip">
+                    <div>
+                      <div class="ur-col-label">ROUND</div>
+                      <div class="ur-col-val">1</div>
                     </div>
-                    <div class="ur-stat-title">COUNTRY</div>
-                    <div class="ur-val-red">
-                      <span>United States</span>
-                      <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                    <div>
+                      <div class="ur-col-label">TIME</div>
+                      <div class="ur-col-val">1:22</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">METHOD</div>
+                      <div class="ur-col-val">Submission (Rear-Naked Choke)</div>
                     </div>
                   </div>
-                  <div class="ur-bar-track">
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                    <div class="ur-bar-red" style="width: 0%;"></div>
-                  </div>
+                </div>
+
+                <div class="ur-thumb-box">
+                  <span class="ur-win-badge is-visible">WIN</span>
+                  <img src="https://i.ibb.co/v6rq1xr2/aidenred-1.png" alt="Reese Coots">
                 </div>
               </div>
+            </div>
 
-              <div class="ur-full-box">
-                <span class="ur-win-badge is-visible">WIN</span>
-                <img src="https://i.ibb.co/mCsrK5jm/reesefullw2.png" alt="Reese Coots">
+            <div class="ur-expanded">
+              <div class="ur-expanded-header" onclick="toggleResultCard(this, event)">
+                <div class="ur-fighter-name left">Alex Enderton</div>
+                <div class="ur-bout-title" style="margin: 0 18px;">MIXED WEIGHT INTERIM CHAMPIONSHIP BOUT</div>
+                <div class="ur-fighter-name right">Reese Coots</div>
+              </div>
+
+              <div class="ur-expanded-body">
+                <div class="ur-full-box">
+                  <span class="ur-win-badge">WIN</span>
+                  <img src="https://i.ibb.co/6RzvMLzp/alexred2.png" alt="Alex Enderton">
+                </div>
+
+                <div class="ur-expanded-center">
+                  <div class="ur-tabs">
+                    <span class="active">FIGHT OVERVIEW</span>
+                  </div>
+
+                  <div class="ur-win-box">
+                    <div>
+                      <div class="ur-col-label">ROUND</div>
+                      <div class="ur-col-val">1</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">TIME</div>
+                      <div class="ur-col-val">1:22</div>
+                    </div>
+                    <div>
+                      <div class="ur-col-label">METHOD</div>
+                      <div class="ur-col-val">Submission(Rear-Naked Choke)</div>
+                    </div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">5'11"<small>Adv</small></div>
+                      <div class="ur-stat-title">HEIGHT</div>
+                      <div class="ur-val-red">5'8"</div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">17 <small></small></div>
+                      <div class="ur-stat-title">AGE</div>
+                      <div class="ur-val-red">17 <small></small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">140</div>
+                      <div class="ur-stat-title">WEIGHT</div>
+                      <div class="ur-val-red">240 <small>Adv</small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">71</div>
+                      <div class="ur-stat-title">REACH</div>
+                      <div class="ur-val-red">71.5 <small>Adv</small></div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">Striker</div>
+                      <div class="ur-stat-title">STYLE</div>
+                      <div class="ur-val-red">MMA</div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+
+                  <div class="ur-stat-row">
+                    <div class="ur-stat-labels">
+                      <div class="ur-val-black">
+                        <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                        <span>United States</span>
+                      </div>
+                      <div class="ur-stat-title">COUNTRY</div>
+                      <div class="ur-val-red">
+                        <span>United States</span>
+                        <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                      </div>
+                    </div>
+                    <div class="ur-bar-track"></div>
+                  </div>
+                </div>
+
+                <div class="ur-full-box">
+                  <span class="ur-win-badge is-visible">WIN</span>
+                  <img src="https://i.ibb.co/mCsrK5jm/reesefullw2.png" alt="Reese Coots">
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- SHARED BOTTOM BAR -->
-          <div class="ur-footer" onclick="toggleResultCard(this)">
-            <div class="ur-country">
-              <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
-              <span>United States</span>
-            </div>
-            <div class="ur-odds-group">
-              <div class="ur-odds-val">-150 <small>FAV</small></div>
-              <div class="ur-odds-tag">ODDS</div>
-              <div class="ur-odds-val">+120 <small>DOG</small></div>
-            </div>
-            <div class="ur-country right">
-              <span>United States</span>
-              <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+            <div class="ur-footer" onclick="toggleResultCard(this, event)">
+              <div class="ur-country">
+                <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                <span>United States</span>
+              </div>
+              <div class="ur-odds-group">
+                <div class="ur-odds-val">-150 <small>FAV</small></div>
+                <div class="ur-odds-tag">ODDS</div>
+                <div class="ur-odds-val">+120 <small>DOG</small></div>
+              </div>
+              <div class="ur-country right">
+                <span>United States</span>
+                <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+              </div>
             </div>
           </div>
         </div>
-
       </div>
 
-      
       <div class="band-title">UPCOMING</div>
-      <div class="red-band">
-        <div class="event-row">
-          <div class="event-thumb">
-            <img class="event-thumb-img" src="https://i.ibb.co/XZF3P7hH/yfc-4-tale-of-the-tape.png" alt="YFC 4 - Palumbo vs Enderton">
+      <div class="red-band upcoming-band">
+        <div class="event-block">
+          <div class="event-row">
+            <div class="event-thumb">
+              <img class="event-thumb-img" src="https://i.ibb.co/ccz5q5jJ/YFC-4-Alex-vs-Dom-TOFT-2.png" alt="YFC 4 - Palumbo vs Enderton">
+            </div>
+            <div class="event-info">
+              <h3>YFC 4 - PALUMBO VS ENDERTON</h3>
+              <p>Upcoming Bout of the <strong>Spring 2027</strong>.</p>
+              <p>Main event- Dominic Palumbo(C) vs. Alex Enderton(1)</p>
+              <p>Co-Main Event: Aiden Jablonski(2) vs. Brian Dehima(1)</p>
+              <p>Referee: Gio Chiavaroli</p>
+              <p>Judges: Anthony Balling, Giovanni Chiavaroli, Reese Coots</p>
+              <p>Commentators: Anthony Balling, William Guenther, Reese Coots</p>
+            </div>
           </div>
-          <div class="event-info">
-            <h3>YFC 4 - PALUMBO VS ENDERTON</h3>
-            <p>Upcoming Bout of the <strong>Spring 2027</strong>.</p>
-            <p>Main event- Dominic Palumbo(C) vs. Alex Enderton(1)</p>
-            <p>Co-Main Event: Aiden Jablonski(2) vs. Brian Dehima(1)</p>
-            <p>Referee: Gio Chiavaroli</p>
-            <p>Judges: Anthony Balling, Giovanni Chiavaroli, Reese Coots</p>
-            <p>Commentators: Anthony Balling, William Guenther, Reese Coots</p>
-          </div>
-        </div>
 
-        <!-- INTERACTIVE FIGHT CARD DROPDOWN: MAIN EVENT -->
-        <div class="fight-card-container">
-          <div class="card">
-            <button type="button" class="header" id="header" onclick="toggleCard('comparison', 'header')" aria-expanded="false">
-              <div class="label">MAIN EVENT</div>
+          <!-- INTERACTIVE FIGHT CARD DROPDOWN: MAIN EVENT -->
+          <div class="fight-card-container">
+            <div class="card">
+              <button type="button" class="header" id="header" onclick="toggleCard('comparison', 'header')" aria-expanded="false">
+                <div class="label">MAIN EVENT</div>
 
-              <div class="fighters">
-                <div class="fighter">
-                  <div class="photo">
-                    <img src="https://i.ibb.co/84Y34dT9/donred.png" alt="Dominic Palumbo">
+                <div class="fighters">
+                  <div class="fighter">
+                    <div class="photo">
+                      <img src="https://i.ibb.co/7NBd7V03/domnred.png" alt="Dominic Palumbo">
+                    </div>
+                    <div class="name">
+                      <span class="badge badge-c">C</span>
+                      <span>Dominic Palumbo</span>
+                    </div>
                   </div>
-                  <div class="name">
-                    <span class="badge badge-c">C</span>
-                    <span>Dominic Palumbo</span>
+
+                  <div class="center-meta">
+                    <div class="vs">VS</div>
+                    <div class="bout-label">Bantamweight Championship Bout</div>
+                  </div>
+
+                  <div class="fighter">
+                    <div class="photo">
+                      <img src="https://i.ibb.co/C5dhV3dB/alexred.png" alt="Alex Enderton">
+                    </div>
+                    <div class="name">
+                      <span class="badge badge-num1">1</span>
+                      <span>Alex Enderton</span>
+                    </div>
                   </div>
                 </div>
 
-                <div class="center-meta">
-                  <div class="vs">VS</div>
-                  <div class="bout-label">Bantamweight Championship Bout</div>
+                <div class="expand">
+                  VIEW FIGHT COMPARISON
+                  <span class="arrow">▼</span>
                 </div>
+              </button>
 
-                <div class="fighter">
-                  <div class="photo">
-                    <img src="https://i.ibb.co/C5dhV3dB/alexred.png" alt="Alex Enderton">
-                  </div>
-                  <div class="name">
-                    <span class="badge badge-num1">1</span>
-                    <span>Alex Enderton</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="expand">
-                VIEW FIGHT COMPARISON
-                <span class="arrow">▼</span>
-              </div>
-            </button>
-
-            <div class="comparison" id="comparison">
-              <div class="inner">
-                <div class="stats">
-                  <div class="comparison-layout">
-                    <div class="fighter-side">
-                      <img src="https://i.ibb.co/ccNyLXg6/dongrey.png" class="side-image" alt="Dominic Palumbo">
-                    </div>
-
-                    <div class="comparison-stats">
-                      <div class="stat-row">
-                        <div class="value">1-1, 1NC</div>
-                        <div class="stat-name">RECORD</div>
-                        <div class="value">0-1</div>
+              <div class="comparison" id="comparison">
+                <div class="inner">
+                  <div class="stats">
+                    <div class="comparison-layout">
+                      <div class="fighter-side">
+                        <img src="https://i.ibb.co/SX9hbTg2/dongrey-1.png" class="side-image" alt="Dominic Palumbo">
                       </div>
 
-                      <div class="stat-row">
-                        <div class="value">Win</div>
-                        <div class="stat-name">LAST FIGHT</div>
-                        <div class="value">Loss</div>
+                      <div class="comparison-stats">
+                        <div class="stat-row">
+                          <div class="value">1-1, 1NC</div>
+                          <div class="stat-name">RECORD</div>
+                          <div class="value">0-1</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">Win</div>
+                          <div class="stat-name">LAST FIGHT</div>
+                          <div class="value">Loss</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">United States</div>
+                          <div class="stat-name">COUNTRY</div>
+                          <div class="value">United States</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">5'7"</div>
+                          <div class="stat-name">HEIGHT</div>
+                          <div class="value">5'11"</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">115.00 LB</div>
+                          <div class="stat-name">WEIGHT</div>
+                          <div class="value">140.00 LB</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">70.5 in</div>
+                          <div class="stat-name">REACH</div>
+                          <div class="value">71 in</div>
+                        </div>
                       </div>
 
-                      <div class="stat-row">
-                        <div class="value">United States</div>
-                        <div class="stat-name">COUNTRY</div>
-                        <div class="value">United States</div>
-                      </div>
-
-                      <div class="stat-row">
-                        <div class="value">5'7"</div>
-                        <div class="stat-name">HEIGHT</div>
-                        <div class="value">5'11"</div>
-                      </div>
-
-                      <div class="stat-row">
-                        <div class="value">120.00 LB</div>
-                        <div class="stat-name">WEIGHT</div>
-                        <div class="value">140.00 LB</div>
-                      </div>
-
-                      <div class="stat-row">
-                        <div class="value">68 in</div>
-                        <div class="stat-name">REACH</div>
-                        <div class="value">71 in</div>
+                      <div class="fighter-side">
+                        <img src="https://i.postimg.cc/nhCJ3Vmt/dongrey-(1).png" class="side-image" alt="Alex Enderton">
                       </div>
                     </div>
 
-                    <div class="fighter-side">
-                      <img src="https://i.postimg.cc/nhCJ3Vmt/dongrey-(1).png" class="side-image" alt="Alex Enderton">
-                    </div>
-                  </div>
+                    <div class="odds-bar">
+                      <div class="country-box country-left">
+                        <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                        <span>United States</span>
+                      </div>
 
-                  <div class="odds-bar">
-                    <div class="country-box country-left">
-                      <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
-                      <span>United States</span>
-                    </div>
+                      <div class="odds-center">
+                        <span class="odds-val">-355 <small>FAV</small></span>
+                        <span class="odds-label">ODDS</span>
+                        <span class="odds-val">+275 <small>DOG</small></span>
+                      </div>
 
-                    <div class="odds-center">
-                      <span class="odds-val">-355 <small>FAV</small></span>
-                      <span class="odds-label">ODDS</span>
-                      <span class="odds-val">+275 <small>DOG</small></span>
-                    </div>
-
-                    <div class="country-box country-right">
-                      <span>United States</span>
-                      <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                      <div class="country-box country-right">
+                        <span>United States</span>
+                        <img class="flag-icon" src="https://i.ibb.co/xtxjyFbP/unitedstatesflag.png" alt="United States Flag">
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- INTERACTIVE FIGHT CARD DROPDOWN: CO-MAIN EVENT -->
-        <div class="fight-card-container">
-          <div class="card">
-            <button type="button" class="header" id="header-comain" onclick="toggleCard('comparison-comain', 'header-comain')" aria-expanded="false">
-              <div class="label">CO-MAIN EVENT</div>
+          <!-- INTERACTIVE FIGHT CARD DROPDOWN: CO-MAIN EVENT -->
+          <div class="fight-card-container">
+            <div class="card">
+              <button type="button" class="header" id="header-comain" onclick="toggleCard('comparison-comain', 'header-comain')" aria-expanded="false">
+                <div class="label">CO-MAIN EVENT</div>
 
-              <div class="fighters">
-                <div class="fighter">
-                  <div class="photo">
-                    <img src="https://i.ibb.co/cc3Bbhbz/briannred.png" alt="Brian Dehima">
+                <div class="fighters">
+                  <div class="fighter">
+                    <div class="photo">
+                      <img src="https://i.ibb.co/cc3Bbhbz/briannred.png" alt="Brian Dehima">
+                    </div>
+                    <div class="name">
+                      <span class="badge badge-num1">1</span>
+                      <span>Brian Dehima</span>
+                    </div>
                   </div>
-                  <div class="name">
-                    <span class="badge badge-num1">1</span>
-                    <span>Brian Dehima</span>
+
+                  <div class="center-meta">
+                    <div class="vs">VS</div>
+                    <div class="bout-label">Middleweight Championship Bout</div>
+                  </div>
+
+                  <div class="fighter">
+                    <div class="photo">
+                      <img src="https://i.ibb.co/2YMzSdyF/aidenred-1.png" alt="Aiden Jablonski">
+                    </div>
+                    <div class="name">
+                      <span class="badge badge-num1">2</span>
+                      <span>Aiden Jablonski</span>
+                    </div>
                   </div>
                 </div>
 
-                <div class="center-meta">
-                  <div class="vs">VS</div>
-                  <div class="bout-label">Middleweight Championship Bout</div>
+                <div class="expand">
+                  VIEW FIGHT COMPARISON
+                  <span class="arrow">▼</span>
                 </div>
+              </button>
 
-                <div class="fighter">
-                  <div class="photo">
-                    <img src="https://i.ibb.co/2YMzSdyF/aidenred-1.png" alt="Aiden Jablonski">
-                  </div>
-                  <div class="name">
-                    <span class="badge badge-num1">2</span>
-                    <span>Aiden Jablonski</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="expand">
-                VIEW FIGHT COMPARISON
-                <span class="arrow">▼</span>
-              </div>
-            </button>
-
-            <div class="comparison" id="comparison-comain">
-              <div class="inner">
-                <div class="stats">
-                  <div class="comparison-layout">
-                    <div class="fighter-side">
-                      <img src="https://i.ibb.co/R5MdJ8h/braingrey.png" class="side-image" alt="Brian Dehima">
-                    </div>
-
-                    <div class="comparison-stats">
-                      <div class="stat-row">
-                        <div class="value">0-0</div>
-                        <div class="stat-name">RECORD</div>
-                        <div class="value">0-0</div>
+              <div class="comparison" id="comparison-comain">
+                <div class="inner">
+                  <div class="stats">
+                    <div class="comparison-layout">
+                      <div class="fighter-side">
+                        <img src="https://i.ibb.co/R5MdJ8h/braingrey.png" class="side-image" alt="Brian Dehima">
                       </div>
 
-                      <div class="stat-row">
-                        <div class="value">N/A</div>
-                        <div class="stat-name">LAST FIGHT</div>
-                        <div class="value">N/A</div>
+                      <div class="comparison-stats">
+                        <div class="stat-row">
+                          <div class="value">0-0</div>
+                          <div class="stat-name">RECORD</div>
+                          <div class="value">0-0</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">N/A</div>
+                          <div class="stat-name">LAST FIGHT</div>
+                          <div class="value">N/A</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">United States</div>
+                          <div class="stat-name">COUNTRY</div>
+                          <div class="value">United States</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">6'0"</div>
+                          <div class="stat-name">HEIGHT</div>
+                          <div class="value">6'2"</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">215.00 LB</div>
+                          <div class="stat-name">WEIGHT</div>
+                          <div class="value">275.00 LB</div>
+                        </div>
+
+                        <div class="stat-row">
+                          <div class="value">75"</div>
+                          <div class="stat-name">REACH</div>
+                          <div class="value">TBD</div>
+                        </div>
                       </div>
 
-                      <div class="stat-row">
-                        <div class="value">United States</div>
-                        <div class="stat-name">COUNTRY</div>
-                        <div class="value">United States</div>
-                      </div>
-
-                      <div class="stat-row">
-                        <div class="value">6'0"</div>
-                        <div class="stat-name">HEIGHT</div>
-                        <div class="value">6'2"</div>
-                      </div>
-
-                      <div class="stat-row">
-                        <div class="value">215.00 LB</div>
-                        <div class="stat-name">WEIGHT</div>
-                        <div class="value">275.00 LB</div>
-                      </div>
-
-                      <div class="stat-row">
-                        <div class="value">75"</div>
-                        <div class="stat-name">REACH</div>
-                        <div class="value">TBD</div>
+                      <div class="fighter-side">
+                        <img src="https://i.postimg.cc/QdL93zJm/aidengrey.png" class="side-image" alt="Aiden Jablonski">
                       </div>
                     </div>
 
-                    <div class="fighter-side">
-                      <img src="https://i.postimg.cc/QdL93zJm/aidengrey.png" class="side-image" alt="Aiden Jablonski">
-                    </div>
-                  </div>
+                    <div class="odds-bar">
+                      <div class="country-box country-left">
+                        <img class="flag-icon" src="https://i.ibb.co/svnwwff1/albaniaflag.png" alt="Albania Flag">
+                        <span>Albania</span>
+                      </div>
 
-                  <div class="odds-bar">
-                    <div class="country-box country-left">
-                      <img class="flag-icon" src="https://i.ibb.co/svnwwff1/albaniaflag.png" alt="Albania Flag">
-                      <span>Albania</span>
-                    </div>
+                      <div class="odds-center">
+                        <span class="odds-val">-250 <small>FAV</small></span>
+                        <span class="odds-label">ODDS</span>
+                        <span class="odds-val">+105 <small>DOG</small></span>
+                      </div>
 
-                    <div class="odds-center">
-                      <span class="odds-val">-250 <small>FAV</small></span>
-                      <span class="odds-label">ODDS</span>
-                      <span class="odds-val">+105 <small>DOG</small></span>
-                    </div>
-
-                    <div class="country-box country-right">
-                      <span>Israel</span>
-                      <img class="flag-icon" src="https://i.ibb.co/0pxBcch8/israelflag.png" alt="Israel Flag">
+                      <div class="country-box country-right">
+                        <span>Israel</span>
+                        <img class="flag-icon" src="https://i.ibb.co/0pxBcch8/israelflag.png" alt="Israel Flag">
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2369,7 +2285,7 @@
         <h2 class="section-heading">MMA Rankings</h2>
         <div class="cards-grid">
           <div class="data-card">
-            <img class="card-top-img" src="https://i.ibb.co/KxdCsvtP/image.png" alt="Bantamweight Rankings">
+            <img class="card-top-img" src="https://i.ibb.co/21CYX8Cm/domyfc-1.png" alt="Bantamweight Rankings">
             <h3>Bantamweight (100-150 lbs)</h3>
             <div class="champ-line">Champion: Dominic P. Palumbo</div>
             <button type="button" class="dropdown-toggle" onclick="toggleDropdown('rank-mma-bw', this)" aria-expanded="false">
@@ -2446,7 +2362,7 @@
           </div>
 
           <div class="data-card">
-            <img class="card-top-img" src="https://i.ibb.co/KxdCsvtP/image.png" alt="P4P MMA Rankings">
+            <img class="card-top-img" src="https://i.ibb.co/21CYX8Cm/domyfc-1.png" alt="P4P MMA Rankings">
             <h3>P4P (MMA) Rankings</h3>
             <button type="button" class="dropdown-toggle" onclick="toggleDropdown('rank-mma-p4p', this)" aria-expanded="false">
               <span>View Rankings</span>
@@ -2519,7 +2435,7 @@
         <div class="cards-grid">
 
           <div class="athlete-card">
-            <img class="athlete-top-img" src="https://i.ibb.co/bjMjbp8g/image.png" alt="Dominic P. Palumbo">
+            <img class="athlete-top-img" src="https://i.ibb.co/21CYX8Cm/domyfc-1.png" alt="Dominic P. Palumbo">
             <h3>Dominic P. Palumbo</h3>
             <div class="athlete-nick">"The Tasmanian Devil"</div>
             <button type="button" class="dropdown-toggle" onclick="toggleDropdown('ath-dom', this)" aria-expanded="false">
@@ -2529,9 +2445,9 @@
             <div class="dropdown-panel" id="ath-dom">
               <ul class="athlete-stats">
                 <li><strong>Main weight class:</strong> Bantamweight</li>
-                <li><strong>Weight:</strong> 120 lbs (54.43 kg)</li>
+                <li><strong>Weight:</strong> 115 lbs (52.16 kg)</li>
                 <li><strong>Height:</strong> 5 feet 7 inches (170.18 cm)</li>
-                <li><strong>Reach:</strong> 68 inches (172.72 cm)</li>
+                <li><strong>Reach:</strong> 70.5 inches (179.07 cm)</li>
                 <li><strong>Record:</strong> 1-1, 1 NC</li>
                 <li><strong>Wins:</strong> 1 (unanimous decision vs. Reese C.)</li>
                 <li><strong>Loses:</strong> 1 (Reese C. via submission Arm Bar)</li>
@@ -2540,8 +2456,7 @@
                 <li><strong>Wins by ko/tko:</strong> 0 | 0-0</li>
                 <li><strong>Wins by submission:</strong> 0 | 0-1</li>
                 <li><strong>Wins by decision:</strong> 1 | 1-0</li>
-                <li><strong>Grip Strength:</strong>TBD</li>
-
+                <li><strong>Grip Strength:</strong>80 lbs(36.29 kg)</li>
               </ul>
             </div>
           </div>
@@ -2569,7 +2484,6 @@
                 <li><strong>Wins by submission:</strong> 2 | 2-0</li>
                 <li><strong>Wins by decision:</strong> 0 | 0-1</li>
                 <li><strong>Grip Strength:</strong>TBD</li>
-
               </ul>
             </div>
           </div>
@@ -2847,7 +2761,7 @@
           </div>
 
           <div class="data-card">
-            <img class="card-top-img" src="https://i.ibb.co/cKN59Fk0/image.png" alt="Fastest Finishes Records">
+            <img class="card-top-img" src="https://i.ibb.co/C52jrqWT/brianyfc-1.png" alt="Fastest Finishes Records">
             <h3>Fastest Finishes</h3>
             <ol class="rank-list">
               <li>1. Brian Dehima (VS Reese Submission RNC 0:08 RND 1)</li>
@@ -2856,7 +2770,7 @@
           </div>
 
           <div class="data-card">
-            <img class="card-top-img" src="https://i.ibb.co/bjMjbp8g/image.png" alt="Decision Wins Records">
+            <img class="card-top-img" src="https://i.ibb.co/21CYX8Cm/domyfc-1.png" alt="Decision Wins Records">
             <h3>Decision Wins</h3>
             <ol class="rank-list">
               <li>1. Dominic Palumbo (1)</li>
@@ -2880,7 +2794,6 @@
       <div class="container">
         <div class="embed-wrapper">
           <h3> Official YFC Rulebook</h3>
-          <!-- REPLACE src BELOW WITH YOUR GOOGLE DOC EMBED URL -->
           <iframe
             class="embed-frame"
             src="https://docs.google.com/document/d/1_lb0AZVCz5zpB6Pft7qYE4pcp5w3i4B3t-fxQmsaK5I/edit?usp=sharing"
@@ -2896,14 +2809,12 @@
   <footer class="site-footer">
     <div class="footer-logo">YFC</div>
     <div class="social-circles">
-      <!-- Kick -->
       <a class="social-circle sc-kick" href="https://kick.com/yfcmma" target="_blank" rel="noopener" aria-label="Kick">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#53fc18" d="M3 2h6v6h3V5h3V2h6v6h-3v3h-3v2h3v3h3v6h-6v-3h-3v-3H9v6H3V2z"/>
         </svg>
       </a>
 
-      <!-- TikTok -->
       <a class="social-circle sc-tiktok" href="https://www.tiktok.com/@yfcchampionship" target="_blank" rel="noopener" aria-label="TikTok">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#25f4ee" d="M15.8 2h-3.1v12.8a2.9 2.9 0 1 1-2.1-2.8V8.8a6.1 6.1 0 1 0 5.2 6V8.4a7.3 7.3 0 0 0 4.3 1.4V6.7a4.3 4.3 0 0 1-4.3-4.7z" transform="translate(-0.7 -0.6)"/>
@@ -2912,7 +2823,6 @@
         </svg>
       </a>
 
-      <!-- Instagram -->
       <a class="social-circle sc-ig" href="https://www.instagram.com/yfcchampionship/" target="_blank" rel="noopener" aria-label="Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="#ffffff" stroke-width="2.2"/>
@@ -2921,14 +2831,12 @@
         </svg>
       </a>
 
-      <!-- YouTube -->
       <a class="social-circle sc-yt" href="https://www.youtube.com/@yfcchampionship" target="_blank" rel="noopener" aria-label="YouTube">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <polygon points="9.5,7.2 17.5,12 9.5,16.8" fill="#ffffff"/>
         </svg>
       </a>
 
-      <!-- X -->
       <a class="social-circle sc-x" href="https://x.com/YFCChampionship" target="_blank" rel="noopener" aria-label="X">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#ffffff" d="M4 4h4.2l4.8 6.4L18.5 4H21l-6.8 7.8L21.5 20h-4.2l-5.2-6.9L5.8 20H3.3l7.2-8.3L4 4zm2.4 1.6 10.6 12.8h1.7L8.1 5.6H6.4z"/>
@@ -2963,7 +2871,8 @@
     header.setAttribute('aria-expanded', comparison.classList.contains('open'));
   }
 
-  function toggleResultCard(el) {
+  function toggleResultCard(el, event) {
+    if (event) event.stopPropagation();
     const card = el.closest('.ufc-result-dropdown');
     if (!card) return;
     const icon = card.querySelector('.ur-toggle-icon');
